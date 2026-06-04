@@ -20,6 +20,8 @@ export const createAccount = createAsyncThunk("/auth/signup", async (data) => {
     const toastId = toast.loading("Wait! creating your account");
     try {
         const res = await axiosInstance.post(ENDPOINTS.AUTH.REGISTER, data);
+
+        console.log("create account res", res);
         toast.success(res?.data?.message || "Account created successfully", { id: toastId });
         return res.data;
     } catch (error) {
