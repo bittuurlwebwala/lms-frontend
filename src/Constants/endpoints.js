@@ -2,26 +2,26 @@ export const BASE_URL = import.meta.env.VITE_BASE_URL;
 
 export const ENDPOINTS = {
   AUTH: {
-    REGISTER: "users/register", // or "users/register" if backend uses that
-    LOGIN: "users/login",
-    LOGOUT: "users/logout",
-    GET_USER_DATA: "users/profile",
-    UPDATE_PROFILE: "users/profile",
+    REGISTER: "/users/register", // or "users/register" if backend uses that
+    LOGIN: "/users/login",
+    LOGOUT: "/users/logout",
+    GET_USER_DATA: "/users/profile",
+    UPDATE_PROFILE: "/users/profile",
   },
-  CONTACT: "contact",
+  CONTACT: "/contact",
   COURSE: {
-    CREATE: "courses/create-course",
-    GET_ALL: "courses/all-courses",
-    DELETE: "courses",
+    CREATE: "/courses/create-course",
+    GET_ALL: "/courses/all-courses",
+    DELETE: "/courses",
   },
   // Add course, lecture endpoints here centrally
   LECTURE: {
-    CREATE: "lectures/createLecture",
-    GET_ALL: "lectures/getLectures",
-    DELETE: "lectures/deleteLecture",
+    CREATE: "/lectures/createLecture",
+    GET_ALL: "/lectures/getLectures",
+    DELETE: "/lectures/deleteLecture",
   },
   PROGRESS: {
-    UPDATE: "progress/updateProgress",
-    GET: "progress/getCourseProgress",
+    UPDATE: "/progress/updateProgress",
+    GET: "/progress/getCourseProgress",
   }
 };
