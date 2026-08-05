@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import CourseCard from "../../Components/CourseCard";
@@ -7,6 +7,7 @@ import { getAllCourses } from "../../Redux/Slices/CourseSlice";
 
 function CourseList() {
     const dispatch = useDispatch();
+    const [filter, setFilter] = useState("ALL"); // "ALL", "FREE", "PAID"
 
     const { courseData } = useSelector((state) => state.course);
 
@@ -17,6 +18,19 @@ function CourseList() {
     useEffect(() => {
         loadCourses();
     }, []);
+
+    const filteredCourses = courseData?.filter((course) => {
+        const isFree =
+            Number(course?.price) === 0 ||
+            course?.isFree === true ||
+            course?.isFree === 1 ||
+            course?.isFree === "1" ||
+            !course?.price;
+
+        if (filter === "FREE") return isFree;
+        if (filter === "PAID") return !isFree;
+        return true;
+    }) || [];
 
     return (
         <HomeLayout>
@@ -37,19 +51,55 @@ function CourseList() {
                             </span>
                         </h1>
                         <p className="mt-4 text-gray-300 font-medium max-w-xl">
-                            Browse our extensive library of premium courses to jumpstart your career and learning journey.
+                            Browse our extensive library of premium and free courses to jumpstart your career and learning journey.
                         </p>
+                    </div>
+
+                    {/* Filter Tabs */}
+                    <div className="flex items-center gap-2 bg-gray-800/80 p-1.5 rounded-xl border border-gray-700/60 backdrop-blur-md self-center md:self-end">
+                        <button
+                            onClick={() => setFilter("ALL")}
+                            className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+                                filter === "ALL"
+                                    ? "bg-yellow-500 text-gray-950 shadow-md"
+                                    : "text-gray-300 hover:text-white hover:bg-gray-700/50"
+                            }`}
+                        >
+                            All Courses ({courseData?.length || 0})
+                        </button>
+                        <button
+                            onClick={() => setFilter("FREE")}
+                            className={`px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5 ${
+                                filter === "FREE"
+                                    ? "bg-emerald-500 text-gray-950 shadow-md"
+                                    : "text-gray-300 hover:text-emerald-400 hover:bg-gray-700/50"
+                            }`}
+                        >
+                            <span>✨ Free (0 ₹)</span>
+                        </button>
+                        <button
+                            onClick={() => setFilter("PAID")}
+                            className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+                                filter === "PAID"
+                                    ? "bg-yellow-500 text-gray-950 shadow-md"
+                                    : "text-gray-300 hover:text-white hover:bg-gray-700/50"
+                            }`}
+                        >
+                            Paid Courses
+                        </button>
                     </div>
                 </div>
 
                 <div className="z-10 mb-10 flex flex-wrap justify-center sm:justify-center md:justify-start gap-8 lg:gap-14">
-                    {courseData && courseData.length > 0 ? (
-                        courseData.map((element) => {
-                            return <CourseCard key={element._id} data={element} />
+                    {filteredCourses && filteredCourses.length > 0 ? (
+                        filteredCourses.map((element) => {
+                            return <CourseCard key={element._id || element.id} data={element} />;
                         })
                     ) : (
                         <div className="w-full text-center mt-20">
-                            <h2 className="text-2xl font-bold text-gray-400">No courses available right now.</h2>
+                            <h2 className="text-2xl font-bold text-gray-400">
+                                {filter === "FREE" ? "No free courses available right now." : "No courses available right now."}
+                            </h2>
                             <p className="text-gray-500 mt-2">Check back later for new content!</p>
                         </div>
                     )}
@@ -58,7 +108,6 @@ function CourseList() {
             </div>
         </HomeLayout>
     );
-
 }
 
 export default CourseList;

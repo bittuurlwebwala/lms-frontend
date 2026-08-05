@@ -1,5 +1,3 @@
-
-
 import { Route, Routes } from 'react-router-dom';
 
 import RequireAuth from './Components/Auth/RequireAuth';
@@ -10,6 +8,9 @@ import CourseList from './Pages/Course/CourseList';
 import CreateCourse from './Pages/Course/CreateCourse';
 import AddLecture from './Pages/Dashboard/Addlecture';
 import AdminDashboard from './Pages/Dashboard/AdminDashboard';
+import TeacherDashboard from './Pages/Dashboard/TeacherDashboard';
+import StudentDashboard from './Pages/Dashboard/StudentDashboard';
+import DashboardDispatcher from './Pages/Dashboard/DashboardDispatcher';
 import Displaylectures from './Pages/Dashboard/Displaylectures';
 import Denied from './Pages/Denied';
 import HomePage from './Pages/HomePage';
@@ -21,13 +22,14 @@ import CheckoutSuccess from './Pages/Payment/CheckoutSuccess';
 import Signup from './Pages/Signup';
 import EditProfile from './Pages/User/EditProfile';
 import Profile from './Pages/User/Profile';
+
 function App() {
 
   return (
     <>
       <Routes>
-        <Route path="/" element={<HomePage />} ></Route>
-        <Route path="/about" element={<AboutUs />} ></Route>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutUs />} />
         <Route path="/courses" element={<CourseList />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/denied" element={<Denied />} />
@@ -37,13 +39,10 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
 
-        <Route element={<RequireAuth allowedRoles={["ADMIN"]} />}>
-          <Route path="/course/create" element={<CreateCourse />} />
-          <Route path="/course/addlecture" element={<AddLecture />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        </Route>
-
-        <Route element={<RequireAuth allowedRoles={["ADMIN", "USER"]} />}>
+        {/* Dynamic role-based dashboard route */}
+        <Route element={<RequireAuth allowedRoles={["ADMIN", "TEACHER", "STUDENT", "USER"]} />}>
+          <Route path="/dashboard" element={<DashboardDispatcher />} />
+          <Route path="/student/dashboard" element={<StudentDashboard />} />
           <Route path='/user/profile' element={<Profile />} />
           <Route path='/user/editprofile' element={<EditProfile />} />
           <Route path='/checkout' element={<Checkout />} />
@@ -51,10 +50,23 @@ function App() {
           <Route path='/checkout/fail' element={<CheckoutFailure />} />
           <Route path='/course/displaylectures' element={<Displaylectures />}/>
         </Route>
-        <Route path="*" element={<NotFound />}></Route>
+
+        {/* Admin & Teacher Routes */}
+        <Route element={<RequireAuth allowedRoles={["ADMIN", "TEACHER"]} />}>
+          <Route path="/course/create" element={<CreateCourse />} />
+          <Route path="/course/addlecture" element={<AddLecture />} />
+          <Route path="/teacher/dashboard" element={<TeacherDashboard />} />
+        </Route>
+
+        {/* Admin Only Routes */}
+        <Route element={<RequireAuth allowedRoles={["ADMIN"]} />}>
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   )
 }
 
-export default App
+export default App;

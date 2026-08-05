@@ -51,7 +51,6 @@ function EditProfile() {
 
     async function onFormSubmit(e) {
         e.preventDefault();
-        console.log(data);
         if(!data.name) {
             toast.error("Name is mandatory");
             return;

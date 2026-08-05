@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 
-import axiosInstance from "../Helpers/axiosInstance";
 import { isEmail } from "../Helpers/regexMatcher";
 import { FiMail, FiMessageSquare, FiTag, FiUser } from "react-icons/fi";
 import { useDispatch } from "react-redux";

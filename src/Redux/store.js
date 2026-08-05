@@ -6,6 +6,7 @@ import lectureSliceReducer from './Slices/LectureSlice';
 import razorpaySliceReducer from './Slices/RazorpaySlice';
 import statSliceReducer from './Slices/StatSlice';
 import contactSliceReducer from './Slices/ContactSlice';
+import progressSliceReducer from './Slices/ProgressSlice';
 
 
 const store = configureStore({
@@ -15,7 +16,8 @@ const store = configureStore({
         razorpay: razorpaySliceReducer,
         lecture: lectureSliceReducer,
         stat: statSliceReducer,
-        contact: contactSliceReducer
+        contact: contactSliceReducer,
+        progress: progressSliceReducer
     },
     devTools: true
 });

@@ -10,7 +10,7 @@ const initialState = {
         try {
             const dataStr = localStorage.getItem('data');
             return (dataStr && dataStr !== "undefined") ? JSON.parse(dataStr) : {};
-        } catch (e) {
+        } catch {
             return {};
         }
     })()
@@ -21,7 +21,6 @@ export const createAccount = createAsyncThunk("/auth/signup", async (data) => {
     try {
         const res = await axiosInstance.post(ENDPOINTS.AUTH.REGISTER, data);
 
-        console.log("create account res", res);
         toast.success(res?.data?.message || "Account created successfully", { id: toastId });
         return res.data;
     } catch (error) {
@@ -40,7 +39,6 @@ export const login = createAsyncThunk("/auth/login", async (data) => {
     try {
         const res = await axiosInstance.post(ENDPOINTS.AUTH.LOGIN, data);
         toast.success(res?.data?.message || "Logged in successfully", { id: toastId });
-        console.log("login  res", res);
         return res.data;
     } catch (error) {
         const errorMsg = error?.response?.data?.message || error?.response?.data?.error || error?.response?.data || "Failed to log in";
@@ -66,7 +64,6 @@ export const updateProfile = createAsyncThunk("/user/update/profile", async (dat
     try {
         const res = await axiosInstance.put(ENDPOINTS.AUTH.UPDATE_PROFILE, data);
         toast.success(res?.data?.message || "Profile updated successfully", { id: toastId });
-        console.log("update profile res", res);
         return res.data;
     } catch (error) {
         toast.error(error?.response?.data?.message || "Failed to update profile", { id: toastId });
@@ -92,7 +89,6 @@ const authSlice = createSlice({
         builder
             .addCase(login.fulfilled, (state, action) => {
                 const user = action?.payload?.user || action?.payload?.data;
-                console.log("user", user);
                 if (!user) return;
                 localStorage.setItem("data", JSON.stringify(user));
                 localStorage.setItem("isLoggedIn", true);
@@ -126,7 +122,9 @@ const authSlice = createSlice({
                             user.token = existingData.token;
                         }
                     }
-                } catch (e) { }
+                } catch { 
+                    // ignore error
+                }
 
                 localStorage.setItem("data", JSON.stringify(user));
                 localStorage.setItem("isLoggedIn", true);

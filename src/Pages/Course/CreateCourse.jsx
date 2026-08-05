@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { AiOutlineArrowLeft } from "react-icons/ai";
 import { BsPlusCircle } from "react-icons/bs";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
 import HomeLayout from "../../Layouts/HomeLayout";
@@ -22,20 +22,21 @@ function CreateCourse() {
         instructor: adminData?._id || "",
         description: "",
         image: null,
-        price: 0,
+        price: 499,
         isFree: false,
         isPublished: true,
         previewImage: ""
     });
 
     useEffect(() => {
-        if (adminData?._id) {
+        if (adminData?._id && userInput.instructor !== adminData._id) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setUserInput((prev) => ({
                 ...prev,
                 instructor: adminData._id
             }));
         }
-    }, [adminData]);
+    }, [adminData, userInput.instructor]);
 
     function handleImageUpload(e) {
         e.preventDefault();
@@ -54,11 +55,11 @@ function CreateCourse() {
     }
 
     function handleUserInput(e) {
-        const {name, value} = e.target;
+        const {name, value, type, checked} = e.target;
         setUserInput({
             ...userInput,
-            [name]: value
-        })
+            [name]: type === "checkbox" ? checked : value
+        });
     }
 
     async function onFormSubmit(e) {
@@ -159,18 +160,31 @@ function CreateCourse() {
                                 </div>
 
                                 <div className="flex flex-col gap-1">
-                                    <label className="text-xs font-black uppercase tracking-[0.2em] text-gray-500 ml-1" htmlFor="price">Course Price (INR)</label>
+                                    <label className="text-xs font-black uppercase tracking-[0.2em] text-gray-500 ml-1" htmlFor="price">Course Price (INR ₹)</label>
                                     <input
                                         required
                                         type="number"
                                         name="price"
                                         id="price"
                                         placeholder="e.g. 499"
-                                        className="bg-gray-800/50 px-4 py-3 rounded-xl border border-gray-700 focus:border-yellow-500 focus:outline-none transition-all placeholder:text-gray-600 font-medium"
-                                        value={userInput.price}
+                                        disabled={userInput.isFree}
+                                        className="bg-gray-800/50 px-4 py-3 rounded-xl border border-gray-700 focus:border-yellow-500 focus:outline-none transition-all placeholder:text-gray-600 font-medium disabled:opacity-50"
+                                        value={userInput.isFree ? 0 : userInput.price}
                                         onChange={handleUserInput}
                                     />
                                 </div>
+
+                                <label className="flex items-center gap-3 cursor-pointer select-none mt-2">
+                                    <input
+                                        type="checkbox"
+                                        name="isFree"
+                                        id="isFree"
+                                        checked={userInput.isFree}
+                                        onChange={handleUserInput}
+                                        className="w-4 h-4 accent-yellow-500 rounded cursor-pointer"
+                                    />
+                                    <span className="text-sm font-semibold text-gray-300">Mark as Free Course (₹0)</span>
+                                </label>
                             </div>
                         </div>
 
