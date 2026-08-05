@@ -18,7 +18,7 @@ function AdminDashboard() {
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    
+
     const { allUsersCount, subscribedCount } = useSelector((state) => state.stat);
 
     const { allPayments, monthlySalesRecord } = useSelector((state) => state.razorpay);
@@ -33,7 +33,7 @@ function AdminDashboard() {
                 data: [allUsersCount, subscribedCount],
                 backgroundColor: ["yellow", "green"],
                 borderWidth: 1,
-                borderColor: ["yellow","green"]
+                borderColor: ["yellow", "green"]
             },
         ]
     };
@@ -56,9 +56,9 @@ function AdminDashboard() {
     const myCourses = useSelector((state) => state?.course?.courseData);
 
     async function onCourseDelete(id) {
-        if(window.confirm("Are you sure you want to delete the course ? ")) {
+        if (window.confirm("Are you sure you want to delete the course ? ")) {
             const res = await dispatch(deleteCourse(id));
-            if(res?.payload?.success) {
+            if (res?.payload?.success) {
                 await dispatch(getAllCourses());
             }
         }
@@ -69,7 +69,7 @@ function AdminDashboard() {
         (
             async () => {
                 await dispatch(getAllCourses());
-                await dispatch(getStatsData());
+                //await dispatch(getStatsData());
                 await dispatch(getPaymentRecord())
             }
         )()
@@ -79,7 +79,7 @@ function AdminDashboard() {
         <HomeLayout>
             <div className="min-h-[90vh] py-10 px-6 lg:px-20 bg-gray-950 text-white font-sans">
                 <div className="max-w-7xl mx-auto space-y-12">
-                    
+
                     {/* Header Section */}
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gray-800/50 pb-8">
                         <div>
@@ -214,7 +214,7 @@ function AdminDashboard() {
                                     <div className="text-gray-600 font-black uppercase tracking-widest text-sm italic">
                                         No active courses found in inventory
                                     </div>
-                                    <button 
+                                    <button
                                         onClick={() => navigate("/course/create")}
                                         className="mt-4 text-yellow-500 hover:text-yellow-400 font-bold text-xs underline underline-offset-4"
                                     >
