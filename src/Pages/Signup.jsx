@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { toast } from "react-hot-toast";
 import { BsPersonCircle } from "react-icons/bs";
 import { FiLock, FiMail, FiUser, FiShield } from "react-icons/fi";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 
-import { isEmail, isValidPassword } from "../Helpers/regexMatcher";
 import HomeLayout from "../Layouts/HomeLayout";
 import { createAccount } from "../Redux/Slices/AuthSlice";
 
@@ -88,7 +86,7 @@ function Signup() {
 
     // dispatch create account action
     const response = await dispatch(createAccount(formData));
-    if (response?.payload?.success) navigate("/");
+    if (response?.payload?.success) navigate("/dashboard");
 
     setSignupData({
       name: "",

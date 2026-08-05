@@ -22,7 +22,7 @@ const contactSlice = createSlice({
     name: "contact",
     initialState,
     reducers: {},
-    extraReducers: (builder) => {
+    extraReducers: () => {
         // We don't really need to store contact state for now, 
         // but extraReducers are here for consistency.
     }

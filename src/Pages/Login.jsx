@@ -35,12 +35,7 @@ function Login() {
 
         const response = await dispatch(login(loginData));
         if(response?.payload?.success) {
-            const userRole = response?.payload?.user?.role || response?.payload?.data?.role;
-            if (userRole === "ADMIN" || userRole === "admin") {
-                navigate("/admin/dashboard");
-            } else {
-                navigate("/");
-            }
+            navigate("/dashboard");
         }
 
         setLoginData({

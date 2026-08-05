@@ -58,7 +58,6 @@ function AdminDashboard() {
     async function onCourseDelete(id) {
         if(window.confirm("Are you sure you want to delete the course ? ")) {
             const res = await dispatch(deleteCourse(id));
-            console.log(res);
             if(res?.payload?.success) {
                 await dispatch(getAllCourses());
             }
@@ -104,7 +103,7 @@ function AdminDashboard() {
                             { label: "Total Users", value: allUsersCount || 0, icon: FaUsers, color: "text-yellow-500", bg: "bg-yellow-500/10", border: "hover:border-yellow-500/30" },
                             { label: "Subscribed", value: subscribedCount || 0, icon: FaUserCheck, color: "text-green-500", bg: "bg-green-500/10", border: "hover:border-green-500/30" },
                             { label: "Total Sales", value: allPayments?.count || 0, icon: MdOutlineAnalytics, color: "text-blue-500", bg: "bg-blue-500/10", border: "hover:border-blue-500/30" },
-                            { label: "Revenue", value: `₹${(allPayments?.count || 0) * 499}`, icon: GiMoneyStack, color: "text-purple-500", bg: "bg-purple-500/10", border: "hover:border-purple-500/30" }
+                            { label: "Revenue", value: allPayments?.totalAmount ? `₹${allPayments.totalAmount}` : `₹${(allPayments?.count || 0) * (allPayments?.averageAmount || 199)}`, icon: GiMoneyStack, color: "text-purple-500", bg: "bg-purple-500/10", border: "hover:border-purple-500/30" }
                         ].map((stat, i) => (
                             <div key={i} className={`bg-gray-900/40 backdrop-blur-md border border-gray-800 p-6 rounded-2xl flex items-center justify-between transition-all duration-300 ${stat.border}`}>
                                 <div>
