@@ -4,7 +4,7 @@ import { BASE_URL } from "../Constants/endpoints";
 const axiosInstance = axios.create();
 
 axiosInstance.defaults.baseURL = BASE_URL;
-axiosInstance.defaults.withCredentials = true;
+//axiosInstance.defaults.withCredentials = true;
 
 // Interceptor to inject Token directly into Headers
 axiosInstance.interceptors.request.use(
